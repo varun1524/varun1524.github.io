@@ -11,7 +11,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open [the development site](http://127.0.0.1:4321/varunshah.github.io/).
+Open [the development site](http://127.0.0.1:4321/).
 
 ## Editing
 
@@ -41,7 +41,7 @@ The tests check that required pages exist, local links and assets stay within th
 
 Choose **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. The [workflow](.github/workflows/pages.yml) validates pull requests targeting `main`. Pushes to `main` and manual runs on `main` deploy the verified `dist/` artifact through the `github-pages` environment. The deploy job alone receives permission to publish.
 
-With the current repository name the default address is `https://varun1524.github.io/varunshah.github.io/`. The build reads the URL returned by GitHub Pages and uses it for routing and metadata. Set `PAGES_URL` locally to test a different site address. Use [the URL helper](src/lib/urls.ts) for internal links so they also work under a repository subpath.
+With the current repository name the default address is `https://varun1524.github.io/`. The build reads the URL returned by GitHub Pages and uses it for routing and metadata. Set `PAGES_URL` locally to test a different site address. Use [the URL helper](src/lib/urls.ts) for internal links so they also work under a repository subpath.
 
 See [GitHub’s Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [Astro’s deployment guide](https://docs.astro.build/en/guides/deploy/github/).
 
