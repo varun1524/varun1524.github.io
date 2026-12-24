@@ -1,0 +1,13 @@
+---
+import Site from '../layouts/Site.astro';
+import { url } from '../lib/urls';
+---
+<Site title="Page not found — Varun Shah" description="Return to Varun Shah’s portfolio." noindex>
+  <div class="page-title">
+    <h1>Page not found<span>.</span></h1>
+    <p>This address doesn’t lead to a page on my site.</p>
+    <div class="links">
+      <a class="button" href={url()}>Back to home →</a>
+    </div>
+  </div>
+</Site>

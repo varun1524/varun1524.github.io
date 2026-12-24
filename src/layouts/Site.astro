@@ -1,0 +1,69 @@
+---
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/source-serif-4';
+import '../styles/site.css';
+import { profile } from '../lib/profile';
+import { url } from '../lib/urls';
+import seattle from '../assets/seattle-waterfront.webp';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const navigation = [
+  ['', 'Home'],
+  ['about/', 'About Me'],
+  ['experience/', 'Work Experience'],
+];
+const home = Astro.url.pathname === url();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta name="theme-color" content="#fafaf5" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(seattle.src, Astro.site)} />
+    <meta property="og:image:alt" content="Seattle and Mount Rainier from Puget Sound" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  </head>
+  <body id="top">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="shell bar">
+      <a href={url()} class="brand" aria-label="Varun Shah, home">
+        <img src={url('favicon.svg')} width="48" height="41" alt="" />
+        <span class:list={{ 'small-screen': home }}>{profile.name}</span>
+      </a>
+      <nav aria-label="Main">
+        {navigation.map(([path, label]) => (
+          <a href={url(path)} aria-current={Astro.url.pathname === url(path) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <a class="outline" href={url('resume/')} aria-current={Astro.url.pathname === url('resume/') ? 'page' : undefined}>
+        Résumé <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+    <main id="main" class="shell">
+      <slot />
+    </main>
+    <footer class="shell">
+      <a href="#top">Back to top ↑</a>
+      <div class="links">
+        <a href={profile.linkedIn}>LinkedIn ↗</a>
+        <a href={profile.github}>GitHub ↗</a>
+      </div>
+    </footer>
+  </body>
+</html>

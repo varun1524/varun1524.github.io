@@ -1,0 +1,23 @@
+---
+interface Props { index: number }
+const { index } = Astro.props;
+---
+<svg viewBox="0 0 48 44" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {index === 0 ? (
+    <>
+      <path d="M4 14 24 4l20 10-20 10zM4 22l20 10 20-10M4 30l20 10 20-10"/>
+      <path fill="#ce5326" stroke="none" d="m17 14 7-3.5 7 3.5-7 3.5z"/>
+    </>
+  ) : index === 1 ? (
+    <>
+      <path d="M13 22h23M15 22c12 0 7-15 19-15h2M15 22c12 0 7 15 19 15h2"/>
+      {[7,22,37].map(cy => <circle cx="40" cy={cy} r="4"/>)}
+      <rect x="3" y="17" width="10" height="10" rx="2" fill="#ce5326" stroke="none"/>
+    </>
+  ) : (
+    <>
+      <path d="M8 36V23a16 16 0 0 1 32 0v13M15 36V23a9 9 0 0 1 18 0v13M4 36h14m12 0h14M24 7v7m11-2-5 5m-17-5 5 5"/>
+      <circle cx="24" cy="26" r="4" fill="#ce5326" stroke="none"/>
+    </>
+  )}
+</svg>

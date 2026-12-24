@@ -1,0 +1,67 @@
+---
+import Site from '../layouts/Site.astro';
+import { profile, jobs, education, skills } from '../lib/profile';
+---
+<Site title="Résumé — Varun Shah" description="A printable summary of Varun Shah’s experience, technical skills and education.">
+  <article class="resume">
+    <div class="heading">
+      <h1>{profile.name}</h1>
+      <button type="button" class="button" onclick="window.print()">Print or save PDF</button>
+    </div>
+    <p class="position">{profile.title} · {profile.location}</p>
+    <div class="contacts">
+      {[profile.linkedIn, profile.github].map(link => (
+        <a href={link}>{link.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>
+      ))}
+    </div>
+    <p>Platform architect with 9+ years in software engineering, including 7+ years building distributed systems at Oracle Cloud Infrastructure and AWS. I lead engineering work on robotic mapping, navigation and registration.</p>
+    <h2>Experience</h2>
+    {jobs.map(job => (
+      <section>
+        <div class="heading"><h3>{job.company}</h3><span>{job.dates}</span></div>
+        <p class="role">{job.title} · {job.location}</p>
+        <ul>{job.highlights.map(point => <li>{point}</li>)}</ul>
+      </section>
+    ))}
+    <h2>Technical skills</h2>
+    <p>{skills.map(([, values]) => values).join(', ')}.</p>
+    <h2>Education</h2>
+    {education.map(({degree, school, date}) => (
+      <div class="heading degree"><p><strong>{degree}</strong> · {school}</p><span>{date}</span></div>
+    ))}
+  </article>
+</Site>
+
+<style>
+  .resume { max-width: 870px; margin: 3rem auto 5rem; line-height: 1.52; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+  h2 { font: 700 .89em/1.4 var(--sans); letter-spacing: .11em; text-transform: uppercase; color: var(--green); margin: 2em 0 1em; border-bottom: 1px solid var(--line); padding-bottom: .4em; }
+  h3 { font-size: 1.17em; }
+  section + section { margin-top: 1.45em; }
+  .role,.position { color: var(--green); font-weight: 600; }
+  .role { margin-top: .2em; }
+  .position { font-size: 1.1em; }
+  .contacts { display: flex; gap: .25em 1.4em; flex-wrap: wrap; margin: 1em 0; font-size: .92em; }
+  .contacts a { text-decoration: underline; text-underline-offset: .2em; }
+  .heading span { color: var(--muted); font-size: .9em; }
+  .degree + .degree { margin-top: .45em; }
+  ul { margin: .5em 0 0; padding-left: 1.25em; }
+  li + li { margin-top: .3em; }
+  @media screen and (max-width: 670px) {
+    .heading { align-items: start; flex-direction: column; gap: .3em; }
+    .resume { margin-top: 2rem; }
+    .position { margin-top: 1em; }
+  }
+  @page { size: letter; margin: .5in .55in; }
+  @media print {
+    :global(body) { display: block; background: white; }
+    :global(.bar), :global(footer), :global(.skip), button { display: none; }
+    :global(main.shell) { width: 100%; max-width: none; }
+    .resume { margin: 0; color: #111; font-size: 10.5pt; line-height: 1.35; }
+    h1 { font-size: 2.45em; }
+    h2 { margin: 1.25em 0 .75em; }
+    .contacts { margin: .55em 0 .75em; }
+    section + section { margin-top: .9em; }
+    li + li { margin-top: .17em; }
+  }
+</style>

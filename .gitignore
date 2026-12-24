@@ -1,0 +1,11 @@
+node_modules/
+.astro/
+dist/
+.DS_Store
+.env
+.env.*
+*.log
+
+# Private working documents kept alongside the project
+/*.docx
+/*[Rr]esume*.pdf

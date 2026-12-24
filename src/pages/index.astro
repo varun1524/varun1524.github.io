@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import Site from '../layouts/Site.astro';
+import ProjectMark from '../components/ProjectMark.astro';
+import portrait from '../assets/varun-mountains.webp';
+import seattle from '../assets/seattle-waterfront.webp';
+import { profile, projects } from '../lib/profile';
+import { url } from '../lib/urls';
+---
+<Site title={profile.name + ' — ' + profile.title + ' in Seattle'} description={profile.intro}>
+  <section class="hero">
+    <div>
+      <p class="location">
+        <svg width="17" height="19" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 10c0 6-9 12.5-9 12.5S2 16 2 10a9 9 0 1 1 18 0Z"/><circle cx="11" cy="10" r="3"/>
+        </svg>
+        {profile.location}
+      </p>
+      <h1>{profile.name}<span>.</span></h1>
+      <p class="profession">{profile.title}</p>
+      <p class="bio">{profile.intro}</p>
+      <div class="links">
+        <a class="button" href="#work">Explore my work <span aria-hidden="true">↓</span></a>
+        <a href={profile.linkedIn}>LinkedIn ↗</a>
+        <a href={profile.github}>GitHub ↗</a>
+      </div>
+    </div>
+    <div class="visual">
+      <Image class="waterfront" src={seattle} widths={[480, 768, 1080, 1440]}
+        sizes="(max-width: 760px) 90vw, (max-width: 1280px) 48vw, 630px"
+        format="webp" quality={85} priority
+        alt="A ferry passes Seattle’s waterfront with the Space Needle and Mount Rainier in the distance." />
+      <Image class="portrait" src={portrait} alt="Varun Shah in the mountains"
+        widths={[200, 360, 600, 800]} sizes="(max-width: 760px) 44vw, 25vw" quality={88} priority />
+    </div>
+  </section>
+  <section id="work" class="ruled">
+    <div class="heading">
+      <h2>Selected work</h2>
+      <a href={url('experience/')}>All experience →</a>
+    </div>
+    <div class="projects">
+      {projects.map((project, index) => (
+        <article>
+          <ProjectMark index={index} />
+          <h3>{project.heading}</h3>
+          <p>{project.summary}</p>
+          <a href={project.link}>{project.label} ↗</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</Site>

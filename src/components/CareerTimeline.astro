@@ -1,0 +1,139 @@
+---
+import { timeline } from '../lib/profile';
+import { url } from '../lib/urls';
+
+const milestones = timeline.filter(item => 'shortName' in item);
+const internships = timeline.filter(item => 'internship' in item);
+---
+<ol class="milestones" role="list" aria-label="Education and full-time work">
+  {milestones.map(item => {
+    const years = item.dates.replace(/[A-Z][a-z]{2} (?=\d{4})/g, '');
+    const role = item.role.replace(/ \(.*\)$/, '');
+    const Tag = 'job' in item ? 'a' : 'div';
+    return (
+      <li>
+        <Tag class="step" href={'job' in item ? url('experience/') + '#' + item.job : undefined}
+          title={item.organization + ' · ' + item.dates + ' · ' + item.role}>
+          <span class="badge"><img src={url('logos/' + item.logo)} width="48" height="48" alt="" /></span>
+          <span class="period">{years}</span>
+          <h3><span class="full">{item.organization}</span><span class="compact">{item.shortName}</span></h3>
+          <p>
+            {'shortRole' in item
+              ? <><span class="full">{role}</span><span class="compact">{item.shortRole}</span></>
+              : role}
+          </p>
+        </Tag>
+      </li>
+    );
+  })}
+</ol>
+<h3 id="internships">Internships</h3>
+<ol class="internships" role="list" aria-labelledby="internships">
+  {internships.map(item => (
+    <li>
+      <span class:list={['badge', { unbranded: !item.logo }]} aria-hidden="true">
+        {item.logo && <img src={url('logos/' + item.logo)} width="32" height="32" alt="" />}
+      </span>
+      <div>
+        <span class="period">{item.dates}</span>
+        <h4>{item.organization}</h4>
+        <p>{item.role}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  ol { display: grid; list-style: none; padding: 0; margin: 0; }
+  li { min-width: 0; break-inside: avoid; }
+  .milestones {
+    --size: 4.125rem;
+    margin-top: 1.9rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2.1rem;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    text-align: center;
+  }
+  .milestones li { position: relative; }
+  .milestones li:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--size) / 2);
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: #afc5b8;
+    pointer-events: none;
+  }
+  .step { display: block; color: inherit; font-weight: inherit; padding: 0 .25rem; }
+  .badge {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    height: var(--size);
+    margin: auto;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+  }
+  .badge img { width: 72%; height: 72%; object-fit: contain; }
+  .milestones li:last-child .badge { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--accent); }
+  .milestones li:last-child .period { color: #af441f; }
+  .period {
+    display: block;
+    margin: 1rem 0 .3rem;
+    font-size: .89rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--green);
+  }
+  h3, h4 { font-size: 1.06rem; line-height: 1.3; letter-spacing: -.025em; text-wrap: balance; }
+  a:hover h3, a:focus-visible h3 { text-decoration: underline; text-underline-offset: .18em; }
+  p { color: var(--muted); font-size: .88rem; line-height: 1.4; margin-top: .25rem; text-wrap: balance; }
+  .compact { display: none; }
+  #internships {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    font: 550 1.68rem/1.1 var(--serif);
+    letter-spacing: -.05em;
+    margin: 2.15rem 0 1.25rem;
+  }
+  #internships::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+  .internships { --size: 2.5rem; grid-template-columns: repeat(4, 1fr); gap: 1.4rem 1rem; }
+  .internships li { display: grid; grid-template-columns: var(--size) 1fr; gap: .65rem; }
+  .internships .badge { margin: 0; }
+  .unbranded { border: none; background: transparent; }
+  .unbranded::after { content: ""; width: .65rem; height: .65rem; border-radius: 50%; background: var(--green); }
+  .internships .period { font-size: .8rem; margin: 0; font-weight: 550; }
+  h4 { font-size: 1rem; margin: .12rem 0; font-weight: 680; }
+  .internships p { font-size: .84rem; }
+  @media (max-width: 990px) {
+    .internships { grid-template-columns: repeat(2, 1fr); }
+    h3 { font-size: .96rem; }
+    p { font-size: .82rem; }
+  }
+  @media (min-width: 560px) and (max-width: 890px) {
+    .milestones { --size: 3.25rem; }
+    .full { display: none; }
+    .compact { display: inline; }
+    .period { font-size: clamp(.68rem, 1.83vw, .87rem); margin-top: .65rem; }
+    .step p { font-size: .8rem; }
+  }
+  @media (max-width: 559px) {
+    .milestones { --size: 3.375rem; grid-auto-flow: row; text-align: left; gap: 1.4rem; }
+    .milestones li:not(:last-child)::before {
+      left: calc(var(--size) / 2);
+      width: 2px;
+      height: calc(100% + 1.4rem);
+    }
+    .step { padding: 0; display: grid; grid-template-columns: var(--size) 1fr; column-gap: 1rem; }
+    .step .badge { grid-row: 1 / 4; margin: 0; }
+    .period { font-size: .8rem; margin: 0 0 .12rem; }
+    h3 { font-size: 1rem; }
+    .internships { --size: 3.375rem; grid-template-columns: 1fr; }
+    .internships li { gap: 1rem; }
+  }
+</style>
